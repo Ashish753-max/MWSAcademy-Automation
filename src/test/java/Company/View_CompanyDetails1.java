@@ -48,7 +48,9 @@ ChromeDriver driver = new ChromeDriver();
 		// click on view details button
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/button[1]"))).click();
 		
-		Thread.sleep(4000); // Wait for 2 seconds to ensure the page is fully loaded
+		// wait for the company information popup and its devices to load
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h2[normalize-space()='Company Information']")));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h2[normalize-space()='Company Information']/following::span[contains(normalize-space(),'ITEMS TOTAL')]")));
 		 // Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");
         if (!screenshotsFolder.exists()) {

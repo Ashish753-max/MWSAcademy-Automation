@@ -42,15 +42,18 @@ ChromeDriver driver = new ChromeDriver();
 		// click on Companies section
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Companies']"))).click();
 		
-		// click on search field 
-		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("//*[@id=\"admin-scroll-container\"]/div/div/header/div[2]/div/div"))).click();
-		
+		// click on search field
+		wait.until(ExpectedConditions.elementToBeClickable(
+				By.xpath("//input[@placeholder='Search companies...']/preceding-sibling::div[1]"))).click();
+
 		// enter company name in search field
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("//*[@id=\"admin-scroll-container\"]/div/div/header/div[2]/div/input"))).sendKeys("Black");
-		
-		Thread.sleep(2000);
+				By.xpath("//input[@placeholder='Search companies...']"))).sendKeys("Black");
+
+		// wait until the table shows only the companies matching the search
+		String matchesSearch = "contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'black')";
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//table/tbody/tr[" + matchesSearch + "]")));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//table/tbody/tr[not(" + matchesSearch + ")]")));
 		
 		 // Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");

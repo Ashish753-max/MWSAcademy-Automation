@@ -49,7 +49,11 @@ ChromeDriver driver = new ChromeDriver();
 		// enter product name in search field
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
 				By.xpath("//input[@placeholder='Search products...']"))).sendKeys("Aladdin");
-		Thread.sleep(3000); // Wait for 2 seconds to allow search results to load
+
+		// wait until the table shows only the devices matching the search
+		String matchesSearch = "contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'aladdin')";
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//table/tbody/tr[" + matchesSearch + "]")));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//table/tbody/tr[not(" + matchesSearch + ")]")));
 		// Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");
         if (!screenshotsFolder.exists()) {

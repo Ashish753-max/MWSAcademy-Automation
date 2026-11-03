@@ -50,7 +50,8 @@ ChromeDriver driver = new ChromeDriver();
 		
 		//click on confirm delete button
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/div[2]/div[2]/div/div[2]/button[2]"))).click();
-		Thread.sleep(2000); // Wait for 2 seconds to ensure the deletion is processed
+		// wait for the product deleted message
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[text()[contains(.,'Deleted') and contains(.,'product(s)')]]")));
 		
 		// Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");

@@ -7,6 +7,7 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -42,13 +43,24 @@ ChromeDriver driver = new ChromeDriver();
 		// click on Product section
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Devices']"))).click();
 		
-		// click on All companies filter button
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"admin-scroll-container\"]/div/div/div/div/div/div/button"))).click();
-		
-		// select a company from the dropdown
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"admin-scroll-container\"]/div/div/div/div/div/div/div/div[2]/div/button[2]"))).click();
-		
-		Thread.sleep(2000); // Wait for 2 seconds to allow the filter to apply
+		// click on filter devices button
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@aria-label='Filter devices']"))).click();
+
+		// click on All companies dropdown
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//label[normalize-space()='Company']/following::button[@aria-haspopup='listbox'][1]"))).click();
+
+		// select the first company from the dropdown
+		WebElement company = wait.until(ExpectedConditions.elementToBeClickable(
+				By.xpath("(//input[@placeholder='Search...']/ancestor::div[contains(@class,'fixed')][1]//button[not(normalize-space()='All Companies')])[1]")));
+		String companyName = company.getText().trim();
+		company.click();
+
+		// click on apply filters button
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Apply Filters']"))).click();
+
+		// wait until the table shows only the devices of the selected company
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//table/tbody/tr[td[normalize-space()='" + companyName + "']]")));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//table/tbody/tr[not(td[normalize-space()='" + companyName + "'])]")));
 		// Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");
         if (!screenshotsFolder.exists()) {

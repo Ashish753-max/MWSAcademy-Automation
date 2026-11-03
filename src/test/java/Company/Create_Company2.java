@@ -61,7 +61,7 @@ ChromeDriver driver = new ChromeDriver();
 		
 		// enter company description
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[1]/div[2]/div[2]/div/div/div[2]/div[1]"))).sendKeys("Palantir Technologies is a publicly traded American software company that develops advanced data integration, analytics, and AI platforms for government and commercial enterprises. Headquartered in Miami, Florida, it is best known for being a core software provider for Western defense, intelligence agencies, and large-scale data operations");
+				By.xpath("(//label[contains(normalize-space(),'Description')]/following::div[contains(@class,'ql-editor')])[1]"))).sendKeys("Palantir Technologies is a publicly traded American software company that develops advanced data integration, analytics, and AI platforms for government and commercial enterprises. Headquartered in Miami, Florida, it is best known for being a core software provider for Western defense, intelligence agencies, and large-scale data operations");
 		
 		//enter product name
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div/div/div[2]/div/input"))).sendKeys("Palantir AIP");

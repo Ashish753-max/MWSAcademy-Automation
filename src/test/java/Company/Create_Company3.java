@@ -61,7 +61,7 @@ ChromeDriver driver = new ChromeDriver();
 		
 		// enter company description
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[1]/div[2]/div[2]/div/div/div[2]/div[1]"))).sendKeys("BlackRock is the world's largest asset manager, meaning it invests and manages trillions of dollars on behalf of individuals, pension funds, corporations, and governments. It acts as a financial fiduciary, helping clients grow their money by pooling funds into investments like stocks, bonds, and ETF");
+				By.xpath("(//label[contains(normalize-space(),'Description')]/following::div[contains(@class,'ql-editor')])[1]"))).sendKeys("BlackRock is the world's largest asset manager, meaning it invests and manages trillions of dollars on behalf of individuals, pension funds, corporations, and governments. It acts as a financial fiduciary, helping clients grow their money by pooling funds into investments like stocks, bonds, and ETF");
 		
 		//enter product name
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div[1]/div/div[2]/div[1]/input"))).sendKeys("Aladdin Platform:");
