@@ -40,8 +40,8 @@ ChromeDriver driver = new ChromeDriver();
 				// click on login button
  		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Login']"))).click();
 		
-		// click on Groups section
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"root\"]/div[1]/div[2]/div[1]/aside/nav/div[5]/button"))).click();
+		// click on Department section
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Department']"))).click();
 		
 		// click on search field  
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
@@ -49,7 +49,8 @@ ChromeDriver driver = new ChromeDriver();
 		
 		// enter group name in search field
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("//*[@id=\"admin-scroll-container\"]/div/div/header/div[2]/div/input"))).sendKeys("Machine Learning");
+				By.xpath("//input[@placeholder='Search departments...']"))).sendKeys("Machine Learning");
+		
 		Thread.sleep(3000);
 		// Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");

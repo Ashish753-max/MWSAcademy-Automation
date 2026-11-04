@@ -64,7 +64,7 @@ ChromeDriver driver = new ChromeDriver();
 				By.xpath("(//label[contains(normalize-space(),'Description')]/following::div[contains(@class,'ql-editor')])[1]"))).sendKeys("Anthropic was founded in 2021 by former OpenAI researchers (including siblings Dario and Daniela Amodei) who left OpenAI due to differences in direction. While Anthropic is completely independent, its major backers include tech giants like Google and Amazon.");
 		
 		//enter product name
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div/div/div[2]/div/input"))).sendKeys("Claude");
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@placeholder='Enter Device Name']"))).sendKeys("Claude");
 		
 		// Enter product image
 		WebElement productImage = wait.until(
@@ -77,7 +77,7 @@ ChromeDriver driver = new ChromeDriver();
 		
 		// enter product description
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div/div/div[2]/div[2]/div[2]/div/div[2]/div[1]"))).sendKeys("Claude is an AI assistant developed by Anthropic, designed to be helpful, harmless, and honest. It is built using Anthropic's research in AI safety and is intended to assist users with a wide range of tasks while adhering to ethical guidelines.");
+				By.xpath("(//span[normalize-space()='Description']/following::div[contains(@class,'ql-editor')][1])[1]"))).sendKeys("Claude is an AI assistant developed by Anthropic, designed to be helpful, harmless, and honest. It is built using Anthropic's research in AI safety and is intended to assist users with a wide range of tasks while adhering to ethical guidelines.");
 		
 		// click on save button
 		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Save Company']"))).click();

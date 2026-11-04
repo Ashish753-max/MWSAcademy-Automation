@@ -64,7 +64,7 @@ ChromeDriver driver = new ChromeDriver();
 				By.xpath("(//label[contains(normalize-space(),'Description')]/following::div[contains(@class,'ql-editor')])[1]"))).sendKeys("BlackRock is the world's largest asset manager, meaning it invests and manages trillions of dollars on behalf of individuals, pension funds, corporations, and governments. It acts as a financial fiduciary, helping clients grow their money by pooling funds into investments like stocks, bonds, and ETF");
 		
 		//enter product name
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div[1]/div/div[2]/div[1]/input"))).sendKeys("Aladdin Platform:");
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@placeholder='Enter Device Name']"))).sendKeys("Aladdin Platform:");
 		
 		// Enter product image
 		WebElement productImage = wait.until(
@@ -77,7 +77,7 @@ ChromeDriver driver = new ChromeDriver();
 		
 		// enter product description
 			// Corrected Code
-			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div[1]/div/div[2]/div[2]/div[2]/div/div[2]/div[1]"))).sendKeys("The Aladdin platform (Asset, Liability, and Debt and Derivative Investment Network) is an end-to-end investment and risk management software developed by BlackRock. It unifies the entire investment process—from portfolio management and risk assessment to trade execution and compliance—using a single, centralized dataset");
+			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//span[normalize-space()='Description']/following::div[contains(@class,'ql-editor')][1])[1]"))).sendKeys("The Aladdin platform (Asset, Liability, and Debt and Derivative Investment Network) is an end-to-end investment and risk management software developed by BlackRock. It unifies the entire investment process—from portfolio management and risk assessment to trade execution and compliance—using a single, centralized dataset");
 			
 			// click on add product button
 			wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Add Device']"))).click();
@@ -95,7 +95,7 @@ ChromeDriver driver = new ChromeDriver();
 				productImage1.sendKeys("C:\\Users\\user\\Downloads\\download (7).png");
 				
 				// enter product description
-				wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div[2]/div/div[2]/div[2]/div[2]/div/div[2]/div[1]"))).sendKeys("The BlackRock Investment Institute (BII) is the research arm of BlackRock, providing insights and analysis on global markets, economies, and investment strategies. BII conducts in-depth research on macroeconomic trends, asset allocation, and risk management to inform BlackRock's investment decisions and provide thought leadership to clients worldwide.");
+				wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//span[normalize-space()='Description']/following::div[contains(@class,'ql-editor')][1])[2]"))).sendKeys("The BlackRock Investment Institute (BII) is the research arm of BlackRock, providing insights and analysis on global markets, economies, and investment strategies. BII conducts in-depth research on macroeconomic trends, asset allocation, and risk management to inform BlackRock's investment decisions and provide thought leadership to clients worldwide.");
 
 		
 		// click on save button

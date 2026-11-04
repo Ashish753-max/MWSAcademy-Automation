@@ -63,7 +63,7 @@ ChromeDriver driver = new ChromeDriver();
 				
 				// enter device description
 				wait.until(ExpectedConditions.visibilityOfElementLocated(
-						By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div/div[1]/div[2]/div[2]/div[2]/div/div[2]/div[1]"))).sendKeys("Tower Research Capital's core technology and research infrastructure is designed to support the firm's high-frequency trading and market making activities. The infrastructure includes a combination of hardware, software, and data analytics tools that enable the firm to process large volumes of market data in real-time and execute trades at lightning-fast speeds. The firm's technology stack includes custom-built trading algorithms, low-latency networking systems, and high-performance computing clusters that allow traders to analyze market trends and identify profitable opportunities. Additionally, Tower Research Capital invests heavily in research and development to continuously improve its technology and stay ahead of the competition in the fast-paced world of quantitative trading.");
+						By.xpath("(//span[normalize-space()='Description']/following::div[contains(@class,'ql-editor')][1])[1]"))).sendKeys("Tower Research Capital's core technology and research infrastructure is designed to support the firm's high-frequency trading and market making activities. The infrastructure includes a combination of hardware, software, and data analytics tools that enable the firm to process large volumes of market data in real-time and execute trades at lightning-fast speeds. The firm's technology stack includes custom-built trading algorithms, low-latency networking systems, and high-performance computing clusters that allow traders to analyze market trends and identify profitable opportunities. Additionally, Tower Research Capital invests heavily in research and development to continuously improve its technology and stay ahead of the competition in the fast-paced world of quantitative trading.");
 				
 				// Enter product image
 				WebElement productImage = wait.until(
@@ -84,7 +84,7 @@ ChromeDriver driver = new ChromeDriver();
 					
 					// enter device description
 					wait.until(ExpectedConditions.visibilityOfElementLocated(
-						    By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/div[2]/div[2]/div[1]/div[2]/div[2]/div[2]/div/div[2]/div[1]")))
+						    By.xpath("(//span[normalize-space()='Description']/following::div[contains(@class,'ql-editor')][1])[2]")))
 						    .sendKeys("Tower Research Capital's quantitative trading infrastructure is designed to support the firm's data-driven approach to trading. The infrastructure includes a combination of hardware, software, and data analytics tools that enable the firm to analyze large volumes of market data and identify profitable trading opportunities. The firm's technology stack includes custom-built trading algorithms, statistical models, and machine learning techniques that allow traders to make informed decisions based on real-time market data. Additionally, Tower Research Capital invests heavily in research and development to continuously improve its quantitative trading strategies and stay ahead of the competition in the fast-paced world of algorithmic trading.");
 					
 					//  Enter product image

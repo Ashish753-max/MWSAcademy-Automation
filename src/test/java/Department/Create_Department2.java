@@ -39,22 +39,22 @@ ChromeDriver driver = new ChromeDriver();
 				// click on login button
  		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Login']"))).click();
 		
-		// click on Groups section
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"root\"]/div[1]/div[2]/div[1]/aside/nav/div[5]/button"))).click();
+		// click on Department section
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Department']"))).click();
 		
 		// click on create group button
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"admin-scroll-container\"]/div/div/header/div[2]/button"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Create Department']"))).click();
 		
 		// enter group name
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[1]/div/div[1]/div[1]/input"))).sendKeys("Algorithms Group");
+				By.xpath("//input[@placeholder='Enter Department Name']"))).sendKeys("Algorithms Group");
 		
 		// enter group description
 		wait.until(ExpectedConditions.visibilityOfElementLocated(
 				By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[1]/div/div[2]/div[2]/div/div[2]/div[1]"))).sendKeys("An algorithm is a finite, step-by-step set of well-defined instructions designed to solve a specific problem or perform a task. Think of it as a logical roadmap: it takes an input (the starting data), processes it through a sequence of clear operations, and delivers an output (the final solution).");
 		
 		// click on create button
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div[2]/div[2]/div[2]/form/div[2]/button[2]"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Create Department']"))).click();
 		Thread.sleep(4000);
 		// Create screenshots folder if it doesn't exist
         File screenshotsFolder = new File("screenshots");

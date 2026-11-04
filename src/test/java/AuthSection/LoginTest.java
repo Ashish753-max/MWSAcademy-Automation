@@ -23,7 +23,6 @@ public class LoginTest {
 
         driver.manage().window().maximize();
 
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 
     @Test
@@ -44,9 +43,7 @@ public class LoginTest {
                 .sendKeys("Ashish@567");
 
         // Click Login Button
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//*[@id='root']/div[1]/div/div/div[1]/div/div/form/div[3]/button")))
-                .click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Login']"))).click();
 
         System.out.println("Login Successful");
     }

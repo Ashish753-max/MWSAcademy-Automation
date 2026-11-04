@@ -33,14 +33,14 @@ ChromeDriver driver = new ChromeDriver();
 				By.xpath("//input[@placeholder='••••••••']"))).sendKeys("Ashish@567");
 		
 				// click on login button
-		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"root\"]/div[1]/div/div/div[1]/div/div/form/div[2]/button"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Login']"))).click();
 		
-		// click on profile 
-				wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"root\"]/div[1]/div[2]/div[1]/aside/nav/div[11]/button"))).click();
+		// click on setting  
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Settings']"))).click();
 				
 				
-				// click on edit button
-				wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"app-scroll-container\"]/div/div/header/div[2]/button"))).click();
+		// click on edit button
+				wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Edit']"))).click();
 				
 				//click on upload image button
 						wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"app-scroll-container\"]/div/div/main/div/div/div[1]/div/div[2]/div[1]/div/div[2]/button"))).click();    
@@ -60,7 +60,7 @@ ChromeDriver driver = new ChromeDriver();
 	        
 	        
 	        // click on save button
-	        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"app-scroll-container\"]/div/div/header/div[2]/div/button[2]"))).click();
+			wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[normalize-space()='Save']"))).click();
 		
 		
 		
